@@ -310,6 +310,7 @@ main { position: relative; z-index: 1; }
 .nicho-desc { text-align: center; max-width: 620px; margin: 0 auto 34px; color: var(--muted); }
 .nicho-desc strong { color: var(--accent); font-weight: 600; }
 .play { position: relative; display: block; }
+.print { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; }
 .play img { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; transition: transform 0.5s; }
 .play::after {
   content: "▶"; position: absolute; inset: 0; margin: auto; width: 60px; height: 60px;

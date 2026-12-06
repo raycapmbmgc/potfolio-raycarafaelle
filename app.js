@@ -36,6 +36,15 @@ const site = {
       desc: "A história do casal antes do grande dia, em vídeos para o save the date e as redes.", itens: [] },
     { id: "eventos", nome: "Eventos", meta: "Corporativos · shows · inaugurações",
       desc: "Cobertura ágil com celular: melhores momentos editados rápido para postar enquanto o evento acontece.", itens: [] },
+    // Para resultados (prints), use só capa + titulo, sem link nem video: { capa: "/img/trabalhos/print.jpg", titulo: "+300% de alcance" }
+    { id: "trafego", nome: "Tráfego pago", meta: "Meta Ads · Instagram · Facebook",
+      desc: "Campanhas com público certo e orçamento controlado: mais mensagens, mais clientes e relatório do retorno.", itens: [] },
+    { id: "gestao", nome: "Gestão de Instagram", meta: "Planejamento · calendário · legendas",
+      desc: "Perfis que crescem com constância: estratégia de conteúdo, identidade e postagens no dia certo.", itens: [] },
+    { id: "dados", nome: "Análise de dados", meta: "Métricas · relatórios · insights",
+      desc: "Leitura dos números do Instagram e das campanhas para saber o que funcionou e o que postar a seguir.", itens: [] },
+    { id: "sites", nome: "Sites e sistemas", meta: "Sites institucionais · cardápio digital · páginas de venda",
+      desc: "Desenvolvimento full stack para a sua marca ter um lugar próprio na internet. Veja também a seção Projetos.", itens: [] },
   ],
 
   stats: [

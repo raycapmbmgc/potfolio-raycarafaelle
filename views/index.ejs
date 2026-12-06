@@ -171,12 +171,12 @@
   </div>
 </section>
 
-<!-- VÍDEOS -->
+<!-- PORTFÓLIO DE TRABALHOS -->
 <section id="videos" class="section videos">
   <div class="section-head reveal">
-    <span class="eyebrow">Video Maker</span>
-    <h3>Vídeos que <span class="grad">prendem a atenção</span></h3>
-    <p class="subtitle">Roteiro, captação e edição de Reels, TikToks e vídeos institucionais para marcas e negócios.</p>
+    <span class="eyebrow">Portfólio de trabalhos</span>
+    <h3>Conteúdo que <span class="grad">gera resultado</span></h3>
+    <p class="subtitle">Vídeos, tráfego pago, gestão de Instagram, dados e sites: escolha uma categoria para ver os trabalhos.</p>
   </div>
 
   <div class="video-steps">
@@ -199,6 +199,8 @@
         <figure>
           <% if (v.video) { %>
             <video src="<%= v.video %>" poster="<%= v.capa %>" controls playsinline preload="none"></video>
+          <% } else if (!v.link) { %>
+            <img src="<%= v.capa %>" alt="<%= v.titulo %>" loading="lazy" class="print" />
           <% } else { %>
             <a href="<%= v.link %>" target="_blank" rel="noopener" class="play"><img src="<%= v.capa %>" alt="<%= v.titulo %>" loading="lazy" /></a>
           <% } %>

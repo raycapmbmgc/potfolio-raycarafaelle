@@ -17,3 +17,4 @@ Todo o texto (projetos, serviços, skills, jornada, links) fica no objeto `site`
 - **Portfólio de vídeo:** em `nichos`, adicione itens no nicho certo. A capa vai em `public/img/trabalhos/`:
   `{ capa: "/img/trabalhos/x.jpg", titulo: "Cliente", link: "link do post no Instagram" }` ou, para tocar no site,
   `video: "/videos/x.mp4"` no lugar de `link` (mp4 em `public/videos/`, de preferência até ~10 MB).
+  Para prints de resultado (tráfego, Instagram, dados), use só `capa` e `titulo`.
