@@ -125,3 +125,66 @@ if (!reduce && matchMedia("(pointer: fine)").matches) {
     el.addEventListener("pointerleave", () => (el.style.transform = ""))
   })
 }
+
+// Título do topo aparece palavra por palavra
+document.querySelectorAll(".split").forEach(el => {
+  let i = 0
+  const wrap = node => {
+    if (node.nodeType === 3) {
+      const frag = document.createDocumentFragment()
+      node.textContent.split(/(\s+)/).forEach(w => {
+        if (!w.trim()) return frag.append(w)
+        const s = document.createElement("span")
+        s.className = "word"; s.textContent = w; s.style.animationDelay = i++ * 90 + "ms"
+        frag.append(s)
+      })
+      node.replaceWith(frag)
+    } else [...node.childNodes].forEach(wrap)
+  }
+  wrap(el)
+})
+
+// Botões de serviço já escolhem o serviço no formulário
+document.querySelectorAll("[data-servico]").forEach(a =>
+  a.addEventListener("click", () => (document.getElementById("q-servico").value = a.dataset.servico)))
+
+// Convite de orçamento ao passar da metade da página (uma vez por visita)
+const toast = document.getElementById("toast")
+const fecharToast = () => { toast.classList.remove("show"); sessionStorage.toast = 1 }
+document.getElementById("toastX").onclick = fecharToast
+document.getElementById("toastGo").onclick = fecharToast
+addEventListener("scroll", () => {
+  if (sessionStorage.toast || toast.classList.contains("show")) return
+  const contato = document.getElementById("contato").getBoundingClientRect().top
+  if (scrollY > document.documentElement.scrollHeight * 0.45 && contato > innerHeight) {
+    toast.hidden = false; requestAnimationFrame(() => toast.classList.add("show"))
+  }
+}, { passive: true })
+
+if (!reduce && matchMedia("(pointer: fine)").matches) {
+  // Botões magnéticos
+  document.querySelectorAll(".magnetic").forEach(b => {
+    b.addEventListener("pointermove", e => {
+      const r = b.getBoundingClientRect()
+      b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.25}px, ${(e.clientY - r.top - r.height / 2) * 0.35}px)`
+    })
+    b.addEventListener("pointerleave", () => (b.style.transform = ""))
+  })
+
+  // Luz que acompanha o mouse dentro dos cards
+  document.querySelectorAll(".card, .service, .skill-group, .video-steps div, .faq details").forEach(el => {
+    el.classList.add("spot")
+    el.addEventListener("pointermove", e => {
+      const r = el.getBoundingClientRect()
+      el.style.setProperty("--x", e.clientX - r.left + "px")
+      el.style.setProperty("--y", e.clientY - r.top + "px")
+    })
+  })
+
+  // Foto do topo com leve profundidade
+  const foto = document.querySelector(".hero-img")
+  addEventListener("pointermove", e => {
+    const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5
+    foto.style.transform = `translate(${x * -18}px, ${y * -18}px)`
+  }, { passive: true })
+}
