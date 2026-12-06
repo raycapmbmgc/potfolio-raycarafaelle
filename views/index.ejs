@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rayca Rafaelle | Desenvolvedora Fullstack</title>
-  <meta name="description" content="Portfólio de Rayca Rafaelle, desenvolvedora fullstack em Maceió/AL. Sites, lojas online e sistemas web." />
-  <meta property="og:title" content="Rayca Rafaelle | Desenvolvedora Fullstack" />
-  <meta property="og:description" content="Sites, lojas online e sistemas web com foco em resultado." />
+  <title>Rayca Rafaelle | Desenvolvedora Fullstack & Video Maker</title>
+  <meta name="description" content="Portfólio de Rayca Rafaelle, desenvolvedora fullstack e video maker em Maceió/AL. Sites, sistemas web, vídeos e Reels." />
+  <meta property="og:title" content="Rayca Rafaelle | Desenvolvedora Fullstack & Video Maker" />
+  <meta property="og:description" content="Sites, sistemas web, vídeos e Reels com foco em resultado." />
   <meta property="og:image" content="/img/profile.jpeg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -27,10 +27,10 @@
   <div class="hero-text">
     <span class="badge"><i class="dot"></i> Disponível para projetos e vagas</span>
     <h1>Olá, eu sou <span class="grad">Rayca Rafaelle</span></h1>
-    <h2>Desenvolvedora <span class="typed" id="typed">Fullstack</span><span class="caret">|</span></h2>
+    <h2><span class="typed" id="typed">Desenvolvedora Fullstack</span><span class="caret">|</span></h2>
     <p>
       Crio sistemas web completos, sites e lojas online integrados com APIs e WhatsApp,
-      com foco em usabilidade e resultados reais.
+      e produzo vídeos e Reels que fazem marcas serem vistas. Código e câmera, com foco em resultados reais.
     </p>
     <span class="location">📍 Maceió, AL — Brasil</span>
 
@@ -51,7 +51,7 @@
     <img src="/img/profile.jpeg" alt="Foto profissional de Rayca Rafaelle" />
     <div class="floating-tag t1">⚛️ React</div>
     <div class="floating-tag t2">🟢 Node.js</div>
-    <div class="floating-tag t3">🐍 Python</div>
+    <div class="floating-tag t3">🎬 Video Maker</div>
   </div>
 </section>
 
@@ -77,11 +77,15 @@
   <div class="about-grid">
     <div class="about-text reveal">
       <span class="eyebrow">Sobre mim</span>
-      <h3>Transformo ideias em <span class="grad">produtos digitais</span></h3>
+      <h3>Transformo ideias em <span class="grad">produtos digitais</span> e <span class="grad">vídeos</span></h3>
       <p>
         Sou desenvolvedora web fullstack em início de carreira, com experiência prática na criação de
         sites institucionais, lojas online e sistemas administrativos. Como freelancer, entrego soluções
         digitais personalizadas, com foco em usabilidade, integração com WhatsApp e design responsivo.
+      </p>
+      <p>
+        Também sou video maker: gravo e edito vídeos para redes sociais, unindo estética e estratégia
+        para contar histórias e gerar engajamento.
       </p>
       <p>
         Trabalho com React, Vue.js, Node.js e Python, além de noções em Docker e Linux.
@@ -156,6 +160,40 @@
 
   <div class="center reveal">
     <a href="<%= site.github %>?tab=repositories" class="btn secondary dark" target="_blank" rel="noopener">Ver todos os repositórios</a>
+  </div>
+</section>
+
+<!-- VÍDEOS -->
+<section id="videos" class="section videos">
+  <div class="section-head reveal">
+    <span class="eyebrow">Video Maker</span>
+    <h3>Vídeos que <span class="grad">prendem a atenção</span></h3>
+    <p class="subtitle">Roteiro, captação e edição de Reels, TikToks e vídeos institucionais para marcas e negócios.</p>
+  </div>
+
+  <div class="video-steps">
+    <div class="reveal"><span>01</span><h4>Roteiro</h4><p>Ideia e gancho pensados para os primeiros 3 segundos.</p></div>
+    <div class="reveal"><span>02</span><h4>Captação</h4><p>Gravação com enquadramento, luz e áudio cuidados.</p></div>
+    <div class="reveal"><span>03</span><h4>Edição</h4><p>Cortes dinâmicos, legendas, trilha e efeitos no ritmo certo.</p></div>
+  </div>
+
+  <% if (site.videos.length) { %>
+  <div class="video-grid">
+    <% site.videos.forEach(v => { %>
+      <figure class="reveal">
+        <% if (v.src.endsWith(".mp4")) { %>
+          <video src="<%= v.src %>" controls playsinline preload="metadata"></video>
+        <% } else { %>
+          <iframe src="<%= v.src %>" title="<%= v.titulo %>" loading="lazy" allowfullscreen></iframe>
+        <% } %>
+        <figcaption><%= v.titulo %></figcaption>
+      </figure>
+    <% }) %>
+  </div>
+  <% } %>
+
+  <div class="center reveal">
+    <a href="<%= site.whatsapp %>" class="btn primary" target="_blank" rel="noopener">🎬 Quero um vídeo</a>
   </div>
 </section>
 

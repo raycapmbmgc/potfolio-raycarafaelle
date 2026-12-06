@@ -21,7 +21,7 @@ addEventListener("scroll", () => {
 }, { passive: true })
 
 // Efeito de digitação
-const words = ["Fullstack", "Front-end", "Back-end", "Freelancer"]
+const words = ["Desenvolvedora Fullstack", "Video Maker", "Editora de Reels", "Criadora de sites"]
 const typed = document.getElementById("typed")
 if (!reduce) {
   let w = 0, c = words[0].length, del = true

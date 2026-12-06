@@ -18,6 +18,12 @@ const site = {
     // { src: "/img/galeria/evento.jpg", legenda: "Palestra no evento X" },
   ],
 
+  // Vídeos do portfólio: salve o .mp4 em public/videos/ (ou use um link de embed do YouTube)
+  videos: [
+    // { src: "/videos/reel-cliente.mp4", titulo: "Reels para loja de roupas" },
+    // { src: "https://www.youtube.com/embed/ID_DO_VIDEO", titulo: "Vídeo institucional" },
+  ],
+
   stats: [
     { valor: 50, sufixo: "+", label: "Repositórios no GitHub" },
     { valor: 15, sufixo: "+", label: "Tecnologias" },
@@ -29,11 +35,13 @@ const site = {
     { icone: "🛍️", titulo: "Lojas online", texto: "Vitrines e lojas virtuais com catálogo de produtos e pedidos direto pelo WhatsApp." },
     { icone: "📊", titulo: "Sistemas administrativos", texto: "Painéis com login, cadastro de usuários, relatórios e gestão de dados." },
     { icone: "🔌", titulo: "Integrações e APIs", texto: "APIs REST em Node.js e Python, integração com WhatsApp e serviços externos." },
+    { icone: "🎬", titulo: "Vídeos e Reels", texto: "Captação e edição de vídeos para redes sociais, Reels e TikTok que prendem a atenção nos primeiros segundos." },
   ],
 
   skills: [
     { grupo: "Front-end", itens: ["HTML5", "CSS3", "JavaScript", "TypeScript", "React.js", "Vue.js", "Bootstrap"] },
     { grupo: "Back-end", itens: ["Node.js", "Express", "EJS", "Python", "Java"] },
+    { grupo: "Audiovisual", itens: ["Edição de vídeo", "Reels & TikTok", "Captação", "Roteiro", "CapCut", "Premiere Pro"] },
     { grupo: "Dados & Ferramentas", itens: ["SQL", "MySQL", "PostgreSQL", "Git", "GitHub", "Docker", "Linux", "VS Code"] },
   ],
 
@@ -51,6 +59,7 @@ const site = {
 
   jornada: [
     { titulo: "Desenvolvedora Freelancer", texto: "Criação de sites institucionais, lojas online e sistemas administrativos para clientes reais, com integração ao WhatsApp e design responsivo." },
+    { titulo: "Video Maker", texto: "Produção de vídeos para redes sociais: roteiro, gravação e edição pensados para engajar e vender." },
     { titulo: "Projetos em equipe", texto: "Participação em projetos colaborativos como Maceió Inteligente e TradeFlow, usando Git, GitHub e boas práticas de versionamento." },
     { titulo: "Eventos e comunidade tech", texto: "Presença em eventos de tecnologia, como o ROGA DX, trocando experiências e acompanhando o mercado." },
     { titulo: "Estudo contínuo", texto: "Mais de 50 repositórios praticando Python, Java, JavaScript, back-end com Node.js e bancos de dados SQL." },
