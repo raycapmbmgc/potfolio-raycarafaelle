@@ -3,157 +3,271 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rayca Rafaelle | Portfólio</title>
+  <title>Rayca Rafaelle | Desenvolvedora Fullstack & Video Maker</title>
+  <meta name="description" content="Portfólio de Rayca Rafaelle, desenvolvedora fullstack e video maker em Maceió/AL. Sites, sistemas web, vídeos e Reels." />
+  <meta property="og:title" content="Rayca Rafaelle | Desenvolvedora Fullstack & Video Maker" />
+  <meta property="og:description" content="Sites, sistemas web, vídeos e Reels com foco em resultado." />
+  <meta property="og:image" content="/img/profile.jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="/img/logo.png" />
   <link rel="stylesheet" href="/css/style.css" />
 </head>
 <body>
 
+<div class="bg-blobs" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
 <%- include("partials/header") %>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-text">
-    <h2>Desenvolvedora Fullstack</h2>
-    <p>
-      Desenvolvo sistemas web completos, escaláveis e integrados com APIs,
-      focados em usabilidade e resultados reais.
-    </p>
+<main>
 
-    <span class="location">📍 Maceió, AL</span>
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-text">
+    <span class="badge"><i class="dot"></i> Disponível para projetos e vagas</span>
+    <h1>Olá, eu sou <span class="grad">Rayca Rafaelle</span></h1>
+    <h2><span class="typed" id="typed">Desenvolvedora Fullstack</span><span class="caret">|</span></h2>
+    <p>
+      Transformo empresas em marcas que chamam atenção, com vídeo mobile, estratégia e dados.
+      E, como desenvolvedora, crio o site e o sistema da sua marca. Código e câmera, do posicionamento ao cliente chegando.
+    </p>
+    <span class="location">📍 Maceió, AL — Brasil</span>
 
     <div class="buttons">
       <a href="#projetos" class="btn primary">Ver Projetos</a>
-      <a href="/cv.pdf" class="btn secondary">Download CV</a>
+      <a href="#contato" class="btn secondary">Fale comigo</a>
+    </div>
+
+    <div class="socials">
+      <a href="<%= site.github %>" target="_blank" rel="noopener">GitHub</a>
+      <a href="<%= site.linkedin %>" target="_blank" rel="noopener">LinkedIn</a>
+      <% if (site.instagram) { %><a href="<%= site.instagram %>" target="_blank" rel="noopener">Instagram</a><% } %>
     </div>
   </div>
 
   <div class="hero-img">
+    <div class="ring"></div>
     <img src="/img/profile.jpeg" alt="Foto profissional de Rayca Rafaelle" />
+    <div class="rec"><i></i>REC <span id="tc">00:00:00:00</span> · 9:16 · 4K</div>
+    <div class="floating-tag t1">⚛️ React</div>
+    <div class="floating-tag t2">🟢 Node.js</div>
+    <div class="floating-tag t3">🎬 Video Maker</div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats reveal">
+  <% site.stats.forEach(s => { %>
+    <div class="stat">
+      <strong><span class="count" data-to="<%= s.valor %>">0</span><%= s.sufixo %></strong>
+      <span><%= s.label %></span>
+    </div>
+  <% }) %>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <% for (let i = 0; i < 2; i++) { site.skills.forEach(g => g.itens.forEach(t => { %><span><%= t %></span><% })) } %>
+  </div>
+</div>
+
+<!-- SOBRE -->
+<section id="sobre" class="section about">
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <span class="eyebrow">Sobre mim</span>
+      <h3>Transformo ideias em <span class="grad">produtos digitais</span> e <span class="grad">vídeos</span></h3>
+      <p>
+        Sou desenvolvedora web fullstack em início de carreira, com experiência prática na criação de
+        sites institucionais, lojas online e sistemas administrativos. Como freelancer, entrego soluções
+        digitais personalizadas, com foco em usabilidade, integração com WhatsApp e design responsivo.
+      </p>
+      <p>
+        Também sou video maker mobile: produzo vídeos para restaurantes, eventos, momentos especiais e
+        vídeos institucionais. Cada vídeo começa com estratégia: entendo o público, defino a mensagem e
+        acompanho o desempenho depois do post, gerenciando o perfil e rodando anúncios para o conteúdo
+        chegar às pessoas certas.
+      </p>
+      <p>
+        Trabalho com React, Vue.js, Node.js e Python, além de noções em Docker e Linux.
+        Busco oportunidades para aplicar e expandir minhas habilidades, contribuindo com inovação e resultados.
+      </p>
+      <div class="collage">
+        <img src="/img/bastidores-cozinha.jpg" alt="Rayca gravando com celular e luz de LED em uma cozinha profissional" loading="lazy" />
+        <img src="/img/bastidores-luz.jpg" alt="Rayca montando o kit de luz e celular antes de uma gravação" loading="lazy" />
+      </div>
+    </div>
+
+    <div class="skills reveal">
+      <% site.skills.forEach(g => { %>
+        <div class="skill-group">
+          <h4><%= g.grupo %></h4>
+          <div class="techs">
+            <% g.itens.forEach(t => { %><span><%= t %></span><% }) %>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos" class="section services">
+  <div class="section-head reveal">
+    <span class="eyebrow">O que eu faço</span>
+    <h3>Serviços</h3>
+    <p class="subtitle">Do layout ao servidor: cuido do projeto de ponta a ponta.</p>
+  </div>
+  <div class="grid-4">
+    <% site.servicos.forEach(s => { %>
+      <article class="service reveal tilt">
+        <div class="icon"><%= s.icone %></div>
+        <h4><%= s.titulo %></h4>
+        <p><%= s.texto %></p>
+      </article>
+    <% }) %>
   </div>
 </section>
 
 <!-- PROJETOS -->
-<section id="projetos" class="projects">
-  <h3>Projetos em Destaque</h3>
-  <p class="subtitle">
-    Alguns projetos desenvolvidos do zero, aplicando boas práticas e visão de produto.
-  </p>
+<section id="projetos" class="section projects">
+  <div class="section-head reveal">
+    <span class="eyebrow">Portfólio</span>
+    <h3>Projetos em Destaque</h3>
+    <p class="subtitle">Projetos desenvolvidos do zero, aplicando boas práticas e visão de produto.</p>
+  </div>
+
+  <div class="filters reveal" role="tablist">
+    <button class="filter active" data-filter="todos">Todos</button>
+    <button class="filter" data-filter="web">Web / Fullstack</button>
+    <button class="filter" data-filter="backend">Back-end</button>
+  </div>
 
   <div class="cards">
+    <% site.projetos.forEach((p, i) => { %>
+      <article class="card reveal tilt" data-tipo="<%= p.tipo %>">
+        <div class="card-cover c<%= i % 4 %>">
+          <span class="card-num"><%= String(i + 1).padStart(2, "0") %></span>
+          <% if (p.destaque) { %><span class="pin">★ Destaque</span><% } %>
+          <span class="card-initials"><%= p.nome.split(" ").map(w => w[0]).join("").slice(0, 2) %></span>
+        </div>
+        <div class="card-body">
+          <h4><%= p.nome %></h4>
+          <p><%= p.texto %></p>
+          <div class="card-techs"><% p.techs.forEach(t => { %><span><%= t %></span><% }) %></div>
+          <div class="card-buttons">
+            <a href="<%= site.github %>/<%= p.repo %>" target="_blank" rel="noopener">Ver código →</a>
+          </div>
+        </div>
+      </article>
+    <% }) %>
+  </div>
 
-    <!-- PROJETO 1 -->
-    <article class="card">
-      <img src="/img/painel.png" alt="Painel administrativo" />
-      <h4>Painel Administrativo</h4>
-      <p>
-        Sistema completo para gerenciamento de produtos, usuários e pedidos,
-        com autenticação e integrações externas.
-      </p>
-      <span>React • Node.js • PostgreSQL</span>
-      <div class="card-buttons">
-        <a href="#" target="_blank">Ver Demo</a>
-        <a href="#" target="_blank">Código</a>
-      </div>
-    </article>
-
-    <!-- PROJETO 2 -->
-    <article class="card">
-      <img src="/img/agendamento.png" alt="Plataforma de agendamentos" />
-      <h4>Plataforma de Agendamentos</h4>
-      <p>
-        Aplicação SaaS para agendamento de serviços com painel administrativo
-        e controle de clientes.
-      </p>
-      <span>Vue.js • Node.js • MongoDB</span>
-      <div class="card-buttons">
-        <a href="#" target="_blank">Ver Demo</a>
-        <a href="#" target="_blank">Código</a>
-      </div>
-    </article>
-
-    <!-- PROJETO 3 -->
-    <article class="card">
-      <img src="/img/blog.png" alt="Blog com autenticação" />
-      <h4>Blog com Autenticação</h4>
-      <p>
-        Blog com sistema de login JWT, gerenciamento de posts,
-        usuários e permissões.
-      </p>
-      <span>React • Node.js • PostgreSQL</span>
-      <div class="card-buttons">
-        <a href="#" target="_blank">Ver Demo</a>
-        <a href="#" target="_blank">Código</a>
-      </div>
-    </article>
-
+  <div class="center reveal">
+    <a href="<%= site.github %>?tab=repositories" class="btn secondary dark" target="_blank" rel="noopener">Ver todos os repositórios</a>
   </div>
 </section>
 
-<!-- SOBRE -->
-<section id="sobre" class="about">
-  <div class="about-container">
-    <h3>Sobre mim</h3>
-    <p>
-    Desenvolvedora Web Fullstack em início de carreira, com experiência prática em criação de sites
-institucionais, lojas online e sistemas administrativos. Atuei como freelancer entregando soluções
-digitais personalizadas, com foco em usabilidade, integração com WhatsApp e design responsivo.
-Tenho experiência em React, Node.js e Vue.js, além de noções em Docker e Linux. Busco
-oportunidade para aplicar e expandir minhas habilidades em desenvolvimento de sistemas,
-contribuindo com inovação e resultados.
-    </p>
+<!-- PORTFÓLIO DE TRABALHOS -->
+<section id="videos" class="section videos">
+  <div class="section-head reveal">
+    <span class="eyebrow">Portfólio de trabalhos</span>
+    <h3>Conteúdo que <span class="grad">gera resultado</span></h3>
+    <p class="subtitle">Vídeos, tráfego pago, gestão de Instagram, dados e sites: escolha uma categoria para ver os trabalhos.</p>
+  </div>
 
-    <div class="techs">
-      <span>Python</span>
-  <span>Java</span>
-  <span>JavaScript</span>
-  <span>HTML5</span>
-  <span>CSS3</span>
+  <div class="video-steps">
+    <div class="reveal"><span>01</span><h4>Roteiro</h4><p>Ideia e gancho pensados para os primeiros 3 segundos.</p></div>
+    <div class="reveal"><span>02</span><h4>Captação</h4><p>Gravação com enquadramento, luz e áudio cuidados.</p></div>
+    <div class="reveal"><span>03</span><h4>Edição</h4><p>Cortes dinâmicos, legendas, trilha e efeitos no ritmo certo.</p></div>
+  </div>
 
-  <span>React.js</span>
-  <span>Vue.js</span>
-  <span>Node.js</span>
-  <span>Bootstrap</span>
-  <span>SQL</span>
-  <span>MySQL</span>
-  <span>Git</span>
-  <span>GitHub</span>
-  <span>Docker</span>
-  <span>VS Code</span>
+  <div class="filters reveal" id="nichoTabs">
+    <% site.nichos.forEach((n, i) => { %>
+      <button class="filter<%= i ? "" : " active" %>" data-nicho="<%= n.id %>"><%= n.nome %> <small><%= String(n.itens.length).padStart(2, "0") %></small></button>
+    <% }) %>
+  </div>
+
+  <% site.nichos.forEach((n, i) => { %>
+  <div class="nicho" data-nicho="<%= n.id %>" <%= i ? "hidden" : "" %>>
+    <p class="nicho-desc"><strong><%= n.meta %></strong><br /><%= n.desc %></p>
+    <div class="video-grid">
+      <% n.itens.forEach(v => { %>
+        <figure>
+          <% if (v.video) { %>
+            <video src="<%= v.video %>" poster="<%= v.capa %>" controls playsinline preload="none"></video>
+          <% } else if (!v.link) { %>
+            <img src="<%= v.capa %>" alt="<%= v.titulo %>" loading="lazy" class="print" />
+          <% } else { %>
+            <a href="<%= v.link %>" target="_blank" rel="noopener" class="play"><img src="<%= v.capa %>" alt="<%= v.titulo %>" loading="lazy" /></a>
+          <% } %>
+          <figcaption><%= v.titulo %></figcaption>
+        </figure>
+      <% }) %>
     </div>
   </div>
+  <% }) %>
+
+  <div class="center reveal">
+    <a href="#contato" class="btn primary">🎬 Quero um vídeo assim</a>
+    <a href="<%= site.instagram %>" class="btn secondary" target="_blank" rel="noopener">Ver mais no @<%= site.instagramUser %></a>
+  </div>
+</section>
+
+<!-- JORNADA -->
+<section id="jornada" class="section journey">
+  <div class="section-head reveal">
+    <span class="eyebrow">Trajetória</span>
+    <h3>Minha jornada</h3>
+  </div>
+  <ol class="timeline">
+    <% site.jornada.forEach(j => { %>
+      <li class="reveal">
+        <h4><%= j.titulo %></h4>
+        <p><%= j.texto %></p>
+      </li>
+    <% }) %>
+  </ol>
 </section>
 
 <!-- CONTATO -->
-<section id="contato" class="contact">
-  <div class="contact-container">
-    <h3>Vamos conversar?</h3>
-    <p>
-      Estou aberta a oportunidades, freelances e projetos desafiadores.
-      Entre em contato comigo 👇
-    </p>
+<section id="contato" class="section contact">
+  <div class="contact-container reveal">
+    <span class="eyebrow">Contato</span>
+    <h3>Vamos criar algo <span class="grad">incrível</span> juntos?</h3>
+    <p>Estou aberta a oportunidades, freelances e projetos. Preencha em 30 segundos: a mensagem já chega pronta no meu WhatsApp. 👇</p>
 
+    <form class="quote" id="quote">
+      <select id="q-servico" required aria-label="Qual serviço você precisa?">
+        <option value="">Qual serviço você precisa?</option>
+        <% site.servicos.forEach(s => { %><option><%= s.titulo %></option><% }) %>
+        <option>Vaga / oportunidade de emprego</option>
+      </select>
+      <input id="q-nome" required placeholder="Seu nome" aria-label="Seu nome" />
+      <input id="q-empresa" placeholder="Empresa ou @ (opcional)" aria-label="Empresa ou @ (opcional)" />
+      <select id="q-nicho" aria-label="Tipo de conteúdo (opcional)">
+        <option value="">Tipo de conteúdo (opcional)</option>
+        <% site.nichos.forEach(n => { %><option value="<%= n.nome %>"><%= n.nome %></option><% }) %>
+      </select>
+      <textarea id="q-ideia" rows="3" placeholder="Conte um pouco da ideia" aria-label="Conte um pouco da ideia"></textarea>
+      <button class="btn primary" type="submit">💬 Enviar no WhatsApp</button>
+    </form>
+    <p class="phone">ou fale direto: <a href="<%= site.whatsapp %>" target="_blank" rel="noopener"><%= site.telefone %></a> · <a href="<%= site.instagram %>" target="_blank" rel="noopener">@<%= site.instagramUser %></a></p>
     <div class="buttons">
-      <a href="https://wa.me/5582996304284" class="btn primary" target="_blank">
-        WhatsApp
-      </a>
-      <a href="https://www.linkedin.com/in/rayca-r-0a5808285/" class="btn secondary" target="_blank">
-        LinkedIn
-      </a>
+      <a href="<%= site.whatsapp %>" class="btn primary" target="_blank" rel="noopener">💬 WhatsApp</a>
+      <a href="<%= site.linkedin %>" class="btn secondary" target="_blank" rel="noopener">LinkedIn</a>
+      <% if (site.instagram) { %><a href="<%= site.instagram %>" class="btn secondary" target="_blank" rel="noopener">Instagram</a><% } %>
     </div>
   </div>
 </section>
 
+</main>
+
 <%- include("partials/footer") %>
 
-<!-- DARK / LIGHT -->
-<script>
-  const toggle = document.getElementById("themeToggle")
-  if (toggle) {
-    toggle.onclick = () => {
-      document.body.classList.toggle("light")
-    }
-  }
-</script>
-
+<script src="/js/main.js"></script>
 </body>
 </html>
