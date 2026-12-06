@@ -9,25 +9,39 @@ const site = {
   github: "https://github.com/raycapmbmgc",
   linkedin: "https://www.linkedin.com/in/rayca-r-0a5808285/",
   whatsapp: "https://wa.me/5582996304284",
-  // Coloque o link do seu Instagram, ex: "https://www.instagram.com/seu_usuario/"
-  instagram: "",
-  instagramUser: "",
+  instagram: "https://instagram.com/rayca_maker",
+  instagramUser: "rayca_maker",
+  telefone: "(82) 99630-4284",
 
-  // Fotos para a galeria (salve em public/img/galeria/ e liste o nome do arquivo aqui)
-  galeria: [
-    // { src: "/img/galeria/evento.jpg", legenda: "Palestra no evento X" },
-  ],
-
-  // Vídeos do portfólio: salve o .mp4 em public/videos/ (ou use um link de embed do YouTube)
-  videos: [
-    // { src: "/videos/reel-cliente.mp4", titulo: "Reels para loja de roupas" },
-    // { src: "https://www.youtube.com/embed/ID_DO_VIDEO", titulo: "Vídeo institucional" },
+  // Portfólio de vídeo por nicho. Em "itens", adicione:
+  //   { capa: "/img/trabalhos/foto.jpg", titulo: "Cliente", link: "link do post" }            (abre o post)
+  //   { capa: "/img/trabalhos/foto.jpg", titulo: "Cliente", video: "/videos/arquivo.mp4" }    (toca no site)
+  nichos: [
+    { id: "gastronomia", nome: "Gastronomia", meta: "Restaurantes · hamburguerias · delivery",
+      desc: "Pratos que dão fome pela tela: textura, fumaça, queijo puxando e o ritmo da cozinha.",
+      itens: [
+        { capa: "/img/trabalhos/carne-de-sol.jpg", titulo: "Carne de sol com queijo coalho", link: "https://instagram.com/rayca_maker" },
+        { capa: "/img/trabalhos/dublin.jpg", titulo: "Dublin", link: "https://instagram.com/rayca_maker" },
+        { capa: "/img/trabalhos/lasanha.jpg", titulo: "Lasanha bolonhesa", link: "https://instagram.com/rayca_maker" },
+        { capa: "/img/trabalhos/pastel-chines.jpg", titulo: "Pastel Chinês da Maria", link: "https://instagram.com/rayca_maker" },
+        { capa: "/img/trabalhos/the-classic.jpg", titulo: "The Classic", link: "https://instagram.com/rayca_maker" },
+      ] },
+    { id: "aniversario", nome: "Aniversários", meta: "Festas infantis · 15 anos · adultos",
+      desc: "Os detalhes da decoração, os abraços e o parabéns, num vídeo curto para guardar e postar no mesmo dia.", itens: [] },
+    { id: "institucional", nome: "Institucional", meta: "Empresas · bastidores · equipe",
+      desc: "Apresente sua empresa, sua equipe e seu processo com vídeos que passam confiança.", itens: [] },
+    { id: "maeefilho", nome: "Mãe e filho", meta: "Ensaios em família",
+      desc: "Momentos leves e espontâneos entre mãe e filho, com luz natural e muito carinho.", itens: [] },
+    { id: "prewedding", nome: "Pré-wedding", meta: "Casais · save the date",
+      desc: "A história do casal antes do grande dia, em vídeos para o save the date e as redes.", itens: [] },
+    { id: "eventos", nome: "Eventos", meta: "Corporativos · shows · inaugurações",
+      desc: "Cobertura ágil com celular: melhores momentos editados rápido para postar enquanto o evento acontece.", itens: [] },
   ],
 
   stats: [
     { valor: 50, sufixo: "+", label: "Repositórios no GitHub" },
     { valor: 15, sufixo: "+", label: "Tecnologias" },
-    { valor: 100, sufixo: "%", label: "Responsivo e focado no usuário" },
+    { valor: 13, sufixo: ",2 mil", label: "Seguidores no Instagram" },
   ],
 
   servicos: [
@@ -35,13 +49,16 @@ const site = {
     { icone: "🛍️", titulo: "Lojas online", texto: "Vitrines e lojas virtuais com catálogo de produtos e pedidos direto pelo WhatsApp." },
     { icone: "📊", titulo: "Sistemas administrativos", texto: "Painéis com login, cadastro de usuários, relatórios e gestão de dados." },
     { icone: "🔌", titulo: "Integrações e APIs", texto: "APIs REST em Node.js e Python, integração com WhatsApp e serviços externos." },
-    { icone: "🎬", titulo: "Vídeos e Reels", texto: "Captação e edição de vídeos para redes sociais, Reels e TikTok que prendem a atenção nos primeiros segundos." },
+    { icone: "🎬", titulo: "Video maker mobile", texto: "Captação com celular, luz e estabilizador, mais edição de Reels e TikTok prontos para postar." },
+    { icone: "📱", titulo: "Gestão de Instagram", texto: "Planejamento de conteúdo, calendário, legendas e postagem para o perfil crescer com constância." },
+    { icone: "🚀", titulo: "Tráfego pago", texto: "Anúncios no Instagram e Facebook com público certo, orçamento controlado e relatório do retorno." },
+    { icone: "📈", titulo: "Análise de dados", texto: "Leitura das métricas do Instagram: o que funcionou, o que não, e o que postar a seguir." },
   ],
 
   skills: [
     { grupo: "Front-end", itens: ["HTML5", "CSS3", "JavaScript", "TypeScript", "React.js", "Vue.js", "Bootstrap"] },
     { grupo: "Back-end", itens: ["Node.js", "Express", "EJS", "Python", "Java"] },
-    { grupo: "Audiovisual", itens: ["Edição de vídeo", "Reels & TikTok", "Captação", "Roteiro", "CapCut", "Premiere Pro"] },
+    { grupo: "Vídeo & Marketing", itens: ["Video maker mobile", "Captação + edição", "Reels & TikTok", "Gestão de Instagram", "Meta Ads", "Análise de dados"] },
     { grupo: "Dados & Ferramentas", itens: ["SQL", "MySQL", "PostgreSQL", "Git", "GitHub", "Docker", "Linux", "VS Code"] },
   ],
 
@@ -59,7 +76,7 @@ const site = {
 
   jornada: [
     { titulo: "Desenvolvedora Freelancer", texto: "Criação de sites institucionais, lojas online e sistemas administrativos para clientes reais, com integração ao WhatsApp e design responsivo." },
-    { titulo: "Video Maker", texto: "Produção de vídeos para redes sociais: roteiro, gravação e edição pensados para engajar e vender." },
+    { titulo: "Video Maker — @rayca_maker", texto: "Video maker mobile em Maceió, com 13,2 mil seguidores. Vídeos para restaurantes, eventos, momentos especiais e empresas, com gestão de perfil, tráfego pago e análise de métricas." },
     { titulo: "Projetos em equipe", texto: "Participação em projetos colaborativos como Maceió Inteligente e TradeFlow, usando Git, GitHub e boas práticas de versionamento." },
     { titulo: "Eventos e comunidade tech", texto: "Presença em eventos de tecnologia, como o ROGA DX, trocando experiências e acompanhando o mercado." },
     { titulo: "Estudo contínuo", texto: "Mais de 50 repositórios praticando Python, Java, JavaScript, back-end com Node.js e bancos de dados SQL." },

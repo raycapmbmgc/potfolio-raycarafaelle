@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="/img/logo.png" />
   <link rel="stylesheet" href="/css/style.css" />
 </head>
 <body>
@@ -29,8 +30,8 @@
     <h1>Olá, eu sou <span class="grad">Rayca Rafaelle</span></h1>
     <h2><span class="typed" id="typed">Desenvolvedora Fullstack</span><span class="caret">|</span></h2>
     <p>
-      Crio sistemas web completos, sites e lojas online integrados com APIs e WhatsApp,
-      e produzo vídeos e Reels que fazem marcas serem vistas. Código e câmera, com foco em resultados reais.
+      Transformo empresas em marcas que chamam atenção, com vídeo mobile, estratégia e dados.
+      E, como desenvolvedora, crio o site e o sistema da sua marca. Código e câmera, do posicionamento ao cliente chegando.
     </p>
     <span class="location">📍 Maceió, AL — Brasil</span>
 
@@ -49,6 +50,7 @@
   <div class="hero-img">
     <div class="ring"></div>
     <img src="/img/profile.jpeg" alt="Foto profissional de Rayca Rafaelle" />
+    <div class="rec"><i></i>REC <span id="tc">00:00:00:00</span> · 9:16 · 4K</div>
     <div class="floating-tag t1">⚛️ React</div>
     <div class="floating-tag t2">🟢 Node.js</div>
     <div class="floating-tag t3">🎬 Video Maker</div>
@@ -84,13 +86,19 @@
         digitais personalizadas, com foco em usabilidade, integração com WhatsApp e design responsivo.
       </p>
       <p>
-        Também sou video maker: gravo e edito vídeos para redes sociais, unindo estética e estratégia
-        para contar histórias e gerar engajamento.
+        Também sou video maker mobile: produzo vídeos para restaurantes, eventos, momentos especiais e
+        vídeos institucionais. Cada vídeo começa com estratégia: entendo o público, defino a mensagem e
+        acompanho o desempenho depois do post, gerenciando o perfil e rodando anúncios para o conteúdo
+        chegar às pessoas certas.
       </p>
       <p>
         Trabalho com React, Vue.js, Node.js e Python, além de noções em Docker e Linux.
         Busco oportunidades para aplicar e expandir minhas habilidades, contribuindo com inovação e resultados.
       </p>
+      <div class="collage">
+        <img src="/img/bastidores-cozinha.jpg" alt="Rayca gravando com celular e luz de LED em uma cozinha profissional" loading="lazy" />
+        <img src="/img/bastidores-luz.jpg" alt="Rayca montando o kit de luz e celular antes de uma gravação" loading="lazy" />
+      </div>
     </div>
 
     <div class="skills reveal">
@@ -177,23 +185,33 @@
     <div class="reveal"><span>03</span><h4>Edição</h4><p>Cortes dinâmicos, legendas, trilha e efeitos no ritmo certo.</p></div>
   </div>
 
-  <% if (site.videos.length) { %>
-  <div class="video-grid">
-    <% site.videos.forEach(v => { %>
-      <figure class="reveal">
-        <% if (v.src.endsWith(".mp4")) { %>
-          <video src="<%= v.src %>" controls playsinline preload="metadata"></video>
-        <% } else { %>
-          <iframe src="<%= v.src %>" title="<%= v.titulo %>" loading="lazy" allowfullscreen></iframe>
-        <% } %>
-        <figcaption><%= v.titulo %></figcaption>
-      </figure>
+  <div class="filters reveal" id="nichoTabs">
+    <% site.nichos.forEach((n, i) => { %>
+      <button class="filter<%= i ? "" : " active" %>" data-nicho="<%= n.id %>"><%= n.nome %> <small><%= String(n.itens.length).padStart(2, "0") %></small></button>
     <% }) %>
   </div>
-  <% } %>
+
+  <% site.nichos.forEach((n, i) => { %>
+  <div class="nicho" data-nicho="<%= n.id %>" <%= i ? "hidden" : "" %>>
+    <p class="nicho-desc"><strong><%= n.meta %></strong><br /><%= n.desc %></p>
+    <div class="video-grid">
+      <% n.itens.forEach(v => { %>
+        <figure>
+          <% if (v.video) { %>
+            <video src="<%= v.video %>" poster="<%= v.capa %>" controls playsinline preload="none"></video>
+          <% } else { %>
+            <a href="<%= v.link %>" target="_blank" rel="noopener" class="play"><img src="<%= v.capa %>" alt="<%= v.titulo %>" loading="lazy" /></a>
+          <% } %>
+          <figcaption><%= v.titulo %></figcaption>
+        </figure>
+      <% }) %>
+    </div>
+  </div>
+  <% }) %>
 
   <div class="center reveal">
-    <a href="<%= site.whatsapp %>" class="btn primary" target="_blank" rel="noopener">🎬 Quero um vídeo</a>
+    <a href="#contato" class="btn primary">🎬 Quero um vídeo assim</a>
+    <a href="<%= site.instagram %>" class="btn secondary" target="_blank" rel="noopener">Ver mais no @<%= site.instagramUser %></a>
   </div>
 </section>
 
@@ -213,34 +231,29 @@
   </ol>
 </section>
 
-<!-- INSTAGRAM / GALERIA -->
-<% if (site.galeria.length || site.instagram) { %>
-<section id="instagram" class="section gallery">
-  <div class="section-head reveal">
-    <span class="eyebrow">Bastidores</span>
-    <h3>No Instagram</h3>
-    <% if (site.instagramUser) { %><p class="subtitle">@<%= site.instagramUser %></p><% } %>
-  </div>
-  <div class="gallery-grid">
-    <% site.galeria.forEach(g => { %>
-      <figure class="reveal">
-        <img src="<%= g.src %>" alt="<%= g.legenda %>" loading="lazy" />
-        <figcaption><%= g.legenda %></figcaption>
-      </figure>
-    <% }) %>
-  </div>
-  <% if (site.instagram) { %>
-    <div class="center reveal"><a href="<%= site.instagram %>" class="btn primary" target="_blank" rel="noopener">Seguir no Instagram</a></div>
-  <% } %>
-</section>
-<% } %>
-
 <!-- CONTATO -->
 <section id="contato" class="section contact">
   <div class="contact-container reveal">
     <span class="eyebrow">Contato</span>
     <h3>Vamos criar algo <span class="grad">incrível</span> juntos?</h3>
-    <p>Estou aberta a oportunidades, freelances e projetos desafiadores. Me chama! 👇</p>
+    <p>Estou aberta a oportunidades, freelances e projetos. Preencha em 30 segundos: a mensagem já chega pronta no meu WhatsApp. 👇</p>
+
+    <form class="quote" id="quote">
+      <select id="q-servico" required aria-label="Qual serviço você precisa?">
+        <option value="">Qual serviço você precisa?</option>
+        <% site.servicos.forEach(s => { %><option><%= s.titulo %></option><% }) %>
+        <option>Vaga / oportunidade de emprego</option>
+      </select>
+      <input id="q-nome" required placeholder="Seu nome" aria-label="Seu nome" />
+      <input id="q-empresa" placeholder="Empresa ou @ (opcional)" aria-label="Empresa ou @ (opcional)" />
+      <select id="q-nicho" aria-label="Tipo de conteúdo (opcional)">
+        <option value="">Tipo de conteúdo (opcional)</option>
+        <% site.nichos.forEach(n => { %><option value="<%= n.nome %>"><%= n.nome %></option><% }) %>
+      </select>
+      <textarea id="q-ideia" rows="3" placeholder="Conte um pouco da ideia" aria-label="Conte um pouco da ideia"></textarea>
+      <button class="btn primary" type="submit">💬 Enviar no WhatsApp</button>
+    </form>
+    <p class="phone">ou fale direto: <a href="<%= site.whatsapp %>" target="_blank" rel="noopener"><%= site.telefone %></a> · <a href="<%= site.instagram %>" target="_blank" rel="noopener">@<%= site.instagramUser %></a></p>
     <div class="buttons">
       <a href="<%= site.whatsapp %>" class="btn primary" target="_blank" rel="noopener">💬 WhatsApp</a>
       <a href="<%= site.linkedin %>" class="btn secondary" target="_blank" rel="noopener">LinkedIn</a>

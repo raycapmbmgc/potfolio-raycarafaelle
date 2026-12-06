@@ -21,7 +21,7 @@ addEventListener("scroll", () => {
 }, { passive: true })
 
 // Efeito de digitação
-const words = ["Desenvolvedora Fullstack", "Video Maker", "Editora de Reels", "Criadora de sites"]
+const words = ["Desenvolvedora Fullstack", "Video Maker Mobile", "Gestora de Instagram", "Analista de dados"]
 const typed = document.getElementById("typed")
 if (!reduce) {
   let w = 0, c = words[0].length, del = true
@@ -74,6 +74,39 @@ document.querySelectorAll(".filter").forEach(btn => {
     })
   }
 })
+
+// Abas de nichos do portfólio de vídeo
+const nichoTabs = document.querySelectorAll("#nichoTabs .filter")
+nichoTabs.forEach(btn => {
+  btn.onclick = () => {
+    nichoTabs.forEach(b => b.classList.toggle("active", b === btn))
+    document.querySelectorAll(".nicho").forEach(n => (n.hidden = n.dataset.nicho !== btn.dataset.nicho))
+    document.getElementById("q-nicho").value = btn.textContent.replace(/\s*\d+$/, "").trim()
+  }
+})
+
+// Orçamento: monta a mensagem e abre o WhatsApp
+document.getElementById("quote").onsubmit = e => {
+  e.preventDefault()
+  const v = id => document.getElementById(id).value.trim()
+  const linhas = [
+    `Olá, Rayca! Sou ${v("q-nome")}${v("q-empresa") ? ` (${v("q-empresa")})` : ""}.`,
+    `Serviço: ${v("q-servico")}`,
+    v("q-nicho") && `Tipo de conteúdo: ${v("q-nicho")}`,
+    v("q-ideia") && `Ideia: ${v("q-ideia")}`,
+  ].filter(Boolean)
+  open("https://wa.me/5582996304284?text=" + encodeURIComponent(linhas.join("\n")), "_blank", "noopener")
+}
+
+// Timecode do "REC" na foto
+const tc = document.getElementById("tc")
+if (!reduce) {
+  const t0 = performance.now(), pad = n => String(n).padStart(2, "0")
+  setInterval(() => {
+    const s = (performance.now() - t0) / 1000
+    tc.textContent = `00:${pad(Math.floor(s / 60) % 60)}:${pad(Math.floor(s) % 60)}:${pad(Math.floor((s % 1) * 30))}`
+  }, 33)
+}
 
 // Brilho seguindo o mouse e cards com inclinação 3D (só em desktop)
 if (!reduce && matchMedia("(pointer: fine)").matches) {
