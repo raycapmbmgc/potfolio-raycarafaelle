@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CRM · Sun Beach Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+<nav class="topo">
+  <strong>Sun Beach Home · CRM</strong>
+  <% for (const [href, nome] of [["/crm", "Dashboard"], ["/crm/pipeline", "Pipeline"], ["/crm/leads", "Leads"], ["/crm/reels", "Reels de teste"]].concat(usuario.papel === "admin" ? [["/crm/config", "Configurações"]] : [])) { %>
+    <a href="<%= href %>" class="<%= caminho.replace(/\/$/, '') === href || (href !== '/crm' && caminho.startsWith(href)) ? 'ativo' : '' %>"><%= nome %><% if (href === "/crm" && alertas.total) { %> <span class="alertas-n" title="Alertas"><%= alertas.total %></span><% } %></a>
+  <% } %>
+  <form method="post" action="/sair"><button><%= usuario.nome %> · sair</button></form>
+</nav>
+<main>
+<% if (alertas.quentes.length) { %>
+  <div class="caixa alerta"><b>Leads quentes aguardando primeiro contato:</b>
+    <% alertas.quentes.forEach(l => { %> <a href="/crm/leads/<%= l.id %>"><%= l.nome %> (<%= l.score %>)</a><% }) %>
+  </div>
+<% } %>

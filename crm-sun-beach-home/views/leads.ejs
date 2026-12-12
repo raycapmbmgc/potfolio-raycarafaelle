@@ -1,0 +1,42 @@
+<%- include("partials/topo") %>
+<h1><%= q.status === "abandonado" ? "Formulários abandonados" : "Leads" %></h1>
+<form class="filtros">
+  <div><label>Classificação</label><select name="classe"><option value="">Todas</option><% for (const k of ["quente", "morno", "frio"]) { %><option <%= q.classe === k ? "selected" : "" %>><%= k %></option><% } %></select></div>
+  <div><label>Origem</label><select name="origem"><option value="">Todas</option><% for (const [k, n] of Object.entries(ORIGENS)) { %><option value="<%= k %>" <%= q.origem === k ? "selected" : "" %>><%= n %></option><% } %></select></div>
+  <div><label>Palavra-chave</label><input name="palavra" value="<%= q.palavra || '' %>" size="8"></div>
+  <div><label>Etapa</label><select name="etapa"><option value="">Todas</option><% ETAPAS.forEach(e => { %><option <%= q.etapa === e ? "selected" : "" %>><%= e %></option><% }) %></select></div>
+  <div><label>De</label><input type="date" name="de" value="<%= q.de || '' %>"></div>
+  <div><label>Até</label><input type="date" name="ate" value="<%= q.ate || '' %>"></div>
+  <div><label>Status</label><select name="status"><option value="">Concluídos</option><option value="abandonado" <%= q.status === "abandonado" ? "selected" : "" %>>Abandonados</option></select></div>
+  <button>Filtrar</button>
+  <a class="botao secundario" href="/crm/leads.csv?<%= new URLSearchParams(q) %>">Exportar CSV</a>
+</form>
+
+<table>
+  <tr><th>Nome</th><th>Score</th><th>Etapa</th><th>Origem</th><th>Faixa</th><th>Prazo</th><th>Entrou em</th></tr>
+  <% leads.forEach(l => { %>
+  <tr>
+    <td><a href="/crm/leads/<%= l.id %>"><%= l.nome %></a><% if (l.form_status === "iniciado") { %><br><small>parou na etapa <%= l.form_etapa %></small><% } %></td>
+    <td><span class="selo <%= l.classe %>"><%= l.score %></span></td>
+    <td><%= l.etapa %></td>
+    <td><%= ORIGENS[l.origem] %><%= l.palavra ? " · " + l.palavra : "" %></td>
+    <td><%= l.faixa || "—" %></td>
+    <td><%= OPCOES.prazo[l.prazo] || "—" %></td>
+    <td><%= new Date(l.criado_em).toLocaleString("pt-BR", { timeZone: "America/Maceio", dateStyle: "short", timeStyle: "short" }) %></td>
+  </tr>
+  <% }) %>
+  <% if (!leads.length) { %><tr><td colspan="7">Nenhum lead com esses filtros.</td></tr><% } %>
+</table>
+
+<div class="caixa" style="margin-top:1.5em">
+  <h3>Adicionar lead manualmente</h3>
+  <p class="aviso">Para quem chamou direto no WhatsApp, comentou a palavra-chave ou veio por indicação.</p>
+  <form method="post" action="/crm/leads" class="filtros">
+    <div><label>Nome</label><input name="nome" required></div>
+    <div><label>WhatsApp</label><input name="whatsapp" required></div>
+    <div><label>Origem</label><select name="origem"><% for (const [k, n] of Object.entries(ORIGENS)) { %><option value="<%= k %>"><%= n %></option><% } %></select></div>
+    <div><label>Palavra-chave</label><input name="palavra" size="8"></div>
+    <button>Adicionar</button>
+  </form>
+</div>
+<%- include("partials/fim") %>

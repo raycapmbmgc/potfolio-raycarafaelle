@@ -1,0 +1,36 @@
+<%- include("partials/topo") %>
+<h1>Reels de teste</h1>
+<p class="aviso">Cada Reel usa uma palavra-chave própria. Coloque na bio ou responda o comentário com o link do formulário com a palavra no final, para o CRM atribuir a origem:
+  <b><%= base ? "https://" + base.replace(/^https?:\/\//, "") : "" %>/lista?k=PALAVRA</b></p>
+
+<div class="caixa">
+  <h3>Registrar Reel</h3>
+  <form method="post" action="/crm/reels" class="filtros">
+    <div><label>Data</label><input type="date" name="data"></div>
+    <div style="flex:1"><label>Gancho</label><input name="gancho" required></div>
+    <div><label>Palavra-chave</label><input name="palavra" required size="8"></div>
+    <div><label>Visualizações</label><input type="number" name="views" min="0" size="6"></div>
+    <div><label>Comentários</label><input type="number" name="comentarios" min="0" size="6"></div>
+    <div><label>Visitas ao perfil</label><input type="number" name="visitas" min="0" size="6"></div>
+    <button>Registrar</button>
+  </form>
+</div>
+
+<table>
+  <tr><th>Data</th><th>Gancho</th><th>Palavra</th><th>Visualizações</th><th>Comentários</th><th>Visitas</th><th>Leads</th><th>Qualificados</th><th></th></tr>
+  <% reels.forEach(r => { %>
+  <tr><% const f = "reel" + r.id %>
+    <td><form id="<%= f %>" method="post" action="/crm/reels"><input type="hidden" name="id" value="<%= r.id %>"></form><input form="<%= f %>" type="date" name="data" value="<%= r.data %>"></td>
+    <td><input form="<%= f %>" name="gancho" value="<%= r.gancho %>"></td>
+    <td><input form="<%= f %>" name="palavra" value="<%= r.palavra %>" size="8"></td>
+    <td><input form="<%= f %>" type="number" name="views" value="<%= r.views %>" min="0"></td>
+    <td><input form="<%= f %>" type="number" name="comentarios" value="<%= r.comentarios %>" min="0"></td>
+    <td><input form="<%= f %>" type="number" name="visitas" value="<%= r.visitas %>" min="0"></td>
+    <td><a href="/crm/leads?palavra=<%= r.palavra %>"><%= r.leads %></a></td>
+    <td><%= r.qualificados %></td>
+    <td><button form="<%= f %>" class="secundario">Salvar</button></td>
+  </tr>
+  <% }) %>
+  <% if (!reels.length) { %><tr><td colspan="9">Nenhum Reel registrado ainda.</td></tr><% } %>
+</table>
+<%- include("partials/fim") %>

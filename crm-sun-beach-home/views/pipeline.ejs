@@ -1,0 +1,33 @@
+<%- include("partials/topo") %>
+<h1>Pipeline</h1>
+<p class="aviso">Arraste o card para mudar de etapa. No celular, mude a etapa pela ficha do lead.</p>
+<div class="kanban">
+<% ETAPAS.forEach(e => { const ls = leads.filter(l => l.etapa === e) %>
+  <div class="coluna" data-etapa="<%= e %>">
+    <h3><%= e %> (<%= ls.length %>)</h3>
+    <% ls.forEach(l => { %>
+      <a class="ficha" draggable="true" data-id="<%= l.id %>" href="/crm/leads/<%= l.id %>">
+        <b><%= l.nome %></b><br><span class="selo <%= l.classe %>"><%= l.score %></span> <small><%= ORIGENS[l.origem] %><%= l.palavra ? " · " + l.palavra : "" %></small>
+      </a>
+    <% }) %>
+  </div>
+<% }) %>
+</div>
+<script>
+  let arrastando = null
+  document.querySelectorAll(".ficha").forEach(f => f.addEventListener("dragstart", () => (arrastando = f)))
+  document.querySelectorAll(".coluna").forEach(col => {
+    col.addEventListener("dragover", e => { e.preventDefault(); col.classList.add("sobre") })
+    col.addEventListener("dragleave", () => col.classList.remove("sobre"))
+    col.addEventListener("drop", async e => {
+      e.preventDefault(); col.classList.remove("sobre")
+      if (!arrastando || arrastando.parentElement === col) return
+      const corpo = { etapa: col.dataset.etapa }
+      if (corpo.etapa === "Perdido" && !(corpo.motivo = prompt("Motivo da perda (obrigatório):"))) return
+      if (corpo.etapa === "Reunião agendada" && !(corpo.reuniao_em = prompt("Data e hora da reunião (AAAA-MM-DDTHH:MM, horário de Alagoas):", new Date(Date.now() + 864e5).toISOString().slice(0, 11) + "10:00"))) return
+      const r = await fetch(`/crm/leads/${arrastando.dataset.id}/etapa`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo) })
+      if (r.ok) location.reload(); else alert((await r.json().catch(() => ({}))).erro || "Não foi possível mover.")
+    })
+  })
+</script>
+<%- include("partials/fim") %>

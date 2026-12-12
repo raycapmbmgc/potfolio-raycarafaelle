@@ -1,0 +1,96 @@
+<%- include("partials/topo") %>
+<% const dt = iso => iso ? new Date(iso).toLocaleString("pt-BR", { timeZone: "America/Maceio", dateStyle: "short", timeStyle: "short" }) : "—" %>
+<p><a href="/crm/leads">← Leads</a></p>
+<h1><%= l.nome %> <span class="selo <%= l.classe %>"><%= l.classe %> · <%= l.score %></span></h1>
+<p><b><%= l.etapa %></b><%= l.motivo_perda ? " · motivo: " + l.motivo_perda : "" %><%= l.reuniao_em ? " · reunião: " + dt(l.reuniao_em) : "" %>
+  · <%= ORIGENS[l.origem] %><%= l.palavra ? " · " + l.palavra : "" %>
+  <% if (l.form_status === "iniciado") { %> · <b class="atrasada">formulário abandonado na etapa <%= l.form_etapa %></b><% } %></p>
+
+<div class="grade2">
+<div>
+  <div class="caixa">
+    <h3>Atendimento</h3>
+    <div class="linha">
+      <a class="botao ouro" href="https://wa.me/<%= l.whatsapp %>" target="_blank" rel="noopener">Abrir WhatsApp</a>
+      <form method="post" action="/crm/leads/<%= l.id %>/contato"><button class="secundario" title="Fecha a tarefa de 1h e agenda a recuperação (2h, 24h, 3 dias)"><%= l.primeiro_contato_em ? "Registrar novo contato" : "Registrar primeiro contato" %></button></form>
+      <form method="post" action="/crm/leads/<%= l.id %>/respondeu"><button class="secundario">Lead respondeu</button></form>
+    </div>
+    <form method="post" action="/crm/leads/<%= l.id %>/etapa" class="filtros" style="margin-top:1em">
+      <div><label>Mudar etapa</label><select name="etapa"><% ETAPAS.forEach(e => { %><option <%= l.etapa === e ? "selected" : "" %>><%= e %></option><% }) %></select></div>
+      <div><label>Reunião (se agendada)</label><input type="datetime-local" name="reuniao_em"></div>
+      <div><label>Motivo (se perdido)</label><input name="motivo"></div>
+      <button>Salvar etapa</button>
+    </form>
+  </div>
+
+  <div class="caixa">
+    <h3>Tarefas</h3>
+    <% tarefas.forEach(t => { %>
+      <div class="linha" style="margin-bottom:.4em">
+        <% if (t.feita_em) { %><s><%= t.titulo %></s> <small>feita <%= dt(t.feita_em) %></small>
+        <% } else { %>
+          <span class="<%= t.prazo < agoraIso ? 'atrasada' : '' %>"><%= t.titulo %> · até <%= dt(t.prazo) %></span>
+          <form method="post" action="/crm/tarefas/<%= t.id %>/feita"><button class="secundario">Feita</button></form>
+        <% } %>
+      </div>
+    <% }) %>
+    <form method="post" action="/crm/leads/<%= l.id %>/tarefa" class="filtros" style="margin-top:.8em">
+      <div><label>Nova tarefa</label><input name="titulo" required></div>
+      <div><label>Prazo</label><input type="datetime-local" name="prazo" required></div>
+      <button>Criar</button>
+    </form>
+  </div>
+
+  <div class="caixa">
+    <h3>Mensagens prontas</h3>
+    <% msgs.forEach(m => { %>
+      <p><b><%= m.titulo %></b></p>
+      <% if (m.txt) { %>
+        <div class="msg"><%= m.txt %></div>
+        <div class="linha" style="margin:.4em 0 1em"><a class="botao" href="<%= m.link %>" target="_blank" rel="noopener">Enviar no WhatsApp</a><button class="secundario" type="button" onclick="navigator.clipboard.writeText(this.closest('.linha').previousElementSibling.textContent)">Copiar</button></div>
+      <% } else { %><p class="aviso">Falta preencher um valor desta mensagem (perspectiva de preço em Configurações, ou a data da reunião).</p><% } %>
+    <% }) %>
+  </div>
+</div>
+
+<div>
+  <form class="caixa" method="post" action="/crm/leads/<%= l.id %>">
+    <h3>Ficha</h3>
+    <label>Nome</label><input name="nome" value="<%= l.nome %>">
+    <label>WhatsApp</label><input name="whatsapp" value="<%= l.whatsapp %>">
+    <label>E-mail</label><input name="email" value="<%= l.email || '' %>">
+    <label>Cidade/estado</label><input name="cidade" value="<%= l.cidade || '' %>">
+    <label>Origem</label><select name="origem"><% for (const [k, n] of Object.entries(ORIGENS)) { %><option value="<%= k %>" <%= l.origem === k ? "selected" : "" %>><%= n %></option><% } %></select>
+    <label>Palavra-chave</label><input name="palavra" value="<%= l.palavra || '' %>">
+    <label>Responsável</label><select name="responsavel"><option value="">—</option><% usuarios.forEach(u => { %><option <%= l.responsavel === u.nome ? "selected" : "" %>><%= u.nome %></option><% }) %></select>
+    <% for (const campo of ["objetivo", "planta", "prazo", "entrada", "conhece"]) { %>
+      <label><%= { objetivo: "Objetivo", planta: "Planta", prazo: "Prazo de decisão", entrada: "Entrada disponível", conhece: "Conhece a Barra" }[campo] %></label>
+      <select name="<%= campo %>"><option value="">—</option><% for (const [v, n] of Object.entries(OPCOES[campo])) { %><option value="<%= v %>" <%= l[campo] === v ? "selected" : "" %>><%= n %></option><% } %></select>
+    <% } %>
+    <label>Faixa de investimento</label>
+    <select name="faixa"><option value="">—</option><% faixas.forEach(f => { %><option <%= l.faixa === f.nome ? "selected" : "" %>><%= f.nome %></option><% }) %></select>
+    <p class="aviso">Salvar recalcula o score.</p>
+    <button>Salvar ficha</button>
+    <% if (l.utm_campaign || l.campaign_id || l.fbclid) { %>
+      <p class="aviso">Anúncio: <%= [l.utm_source, l.utm_medium, l.utm_campaign, l.utm_content].filter(Boolean).join(" / ") %> <%= l.campaign_id ? "· campanha " + l.campaign_id : "" %> <%= l.adset_id ? "· conjunto " + l.adset_id : "" %> <%= l.ad_id ? "· anúncio " + l.ad_id : "" %></p>
+    <% } %>
+    <p class="aviso">Consentimento LGPD: <%= l.consent_em ? dt(l.consent_em) + " · “" + l.consent_texto + "”" : "não registrado" %></p>
+  </form>
+
+  <div class="caixa">
+    <h3>Conversas e histórico</h3>
+    <form method="post" action="/crm/leads/<%= l.id %>/nota">
+      <textarea name="texto" rows="3" placeholder="Resumo da conversa ou observação" required></textarea>
+      <div class="linha" style="margin-top:.4em"><select name="tipo" style="width:auto"><option value="conversa">Conversa</option><option value="nota">Observação</option></select><button>Registrar</button></div>
+    </form>
+    <% historico.forEach(h => { %><p style="font-size:.88em"><small><%= dt(h.em) %> · <%= h.usuario || "sistema" %> · <%= h.tipo %></small><br><%= h.texto %></p><% }) %>
+  </div>
+
+  <% if (usuario.papel === "admin") { %>
+  <form method="post" action="/crm/leads/<%= l.id %>/excluir" onsubmit="return confirm('Excluir definitivamente todos os dados deste lead (pedido LGPD)?')">
+    <button class="perigo">Excluir dados do lead (LGPD)</button>
+  </form>
+  <% } %>
+</div>
+</div>
+<%- include("partials/fim") %>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lista Prioritária · Sun Beach Home · Hulda Torres</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/estilo.css">
+  <% if (pixel) { %>
+  <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '<%= pixel %>'); fbq('track', 'PageView'); fbq('track', 'ViewContent', { content_name: 'Sun Beach Home - Lista Prioritaria' });
+  </script>
+  <% } %>
+</head>
+<body class="pagina-form">
+<div class="form-caixa">
+  <div class="marca">Hulda Torres · CRECI 7812/AL</div>
+  <h1>Lista Prioritária<br>Sun Beach Home</h1>
+  <p style="text-align:center;color:var(--cinza);margin-top:-.4em">Barra de São Miguel/AL</p>
+  <div class="progresso"><div id="barra" style="width:12%"></div></div>
+
+  <form id="form" novalidate>
+    <section class="passo ativo" data-passo="1">
+      <h3>Seus dados</h3>
+      <label>Nome</label><input name="nome" required maxlength="120" autocomplete="name">
+      <label>WhatsApp com DDD</label><input name="whatsapp" required inputmode="tel" autocomplete="tel" placeholder="(82) 9 9999-9999">
+      <label>E-mail (opcional)</label><input name="email" type="email" autocomplete="email">
+      <label>Cidade/estado</label><input name="cidade" maxlength="120">
+      <p class="aviso">Ao continuar, suas respostas ficam salvas para a Hulda te atender sobre o Sun Beach Home.</p>
+    </section>
+
+    <% const passos = [["objetivo", "Seu objetivo é…"], ["planta", "Qual planta te interessa?"], ["faixa", "Faixa de investimento"], ["prazo", "Quando pretende decidir?"], ["entrada", "Tem entrada disponível?"], ["conhece", "Conhece a Barra de São Miguel?"]] %>
+    <% passos.forEach(([campo, titulo], i) => { %>
+    <section class="passo" data-passo="<%= i + 2 %>">
+      <h3><%= titulo %></h3>
+      <% if (campo === "planta") { %><p class="aviso">Plantas de 75 m² a 145 m², com varanda gourmet.</p><% } %>
+      <div class="opcoes">
+        <% if (campo === "faixa") { %>
+          <% if (!faixas.length) { %><p class="erro">Faixas ainda não configuradas.</p><% } %>
+          <% faixas.forEach(f => { %><label><input type="radio" name="faixa" value="<%= f.nome %>"><%= f.nome %></label><% }) %>
+          <p class="aviso"><%= AVISO.charAt(0).toUpperCase() + AVISO.slice(1) %>.</p>
+        <% } else { %>
+          <% Object.entries(OPCOES[campo]).forEach(([v, rotulo]) => { %><label><input type="radio" name="<%= campo %>" value="<%= v %>"><%= rotulo %></label><% }) %>
+        <% } %>
+      </div>
+    </section>
+    <% }) %>
+
+    <section class="passo" data-passo="8">
+      <h3>Consentimento</h3>
+      <div class="opcoes"><label><input type="checkbox" name="consentimento"><%= CONSENTIMENTO %></label></div>
+      <p class="aviso">Você pode pedir a exclusão dos seus dados quando quiser. <a href="/privacidade" target="_blank">Saiba como</a>.</p>
+    </section>
+
+    <section class="passo" data-passo="9">
+      <h3>Pronto, você está na lista!</h3>
+      <p>A Hulda vai te chamar no WhatsApp. Se quiser adiantar, toque aqui.</p>
+      <% if (c.WHATSAPP_HULDA) { %><a id="whats-obrigado" class="botao ouro" target="_blank" rel="noopener">Falar com a Hulda no WhatsApp</a><% } %>
+    </section>
+
+    <p class="erro" id="erro"></p>
+    <div class="acoes" id="acoes">
+      <button type="button" class="secundario" id="voltar" style="visibility:hidden">Voltar</button>
+      <button type="submit" class="ouro" id="avancar">Continuar</button>
+    </div>
+  </form>
+
+  <% if (c.WHATSAPP_HULDA) { %>
+  <p class="direto" id="direto">Prefere não preencher? <a id="whats-direto" target="_blank" rel="noopener">Chame a Hulda direto no WhatsApp</a></p>
+  <% } %>
+</div>
+<script>
+  window.CONFIG = <%- JSON.stringify({ whatsapp: c.WHATSAPP_HULDA.replace(/\D/g, ""), pixel: !!pixel }).replace(/</g, "\\u003c") %>
+</script>
+<script src="/form.js"></script>
+</body>
+</html>

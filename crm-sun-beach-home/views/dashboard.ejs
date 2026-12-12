@@ -1,0 +1,55 @@
+<%- include("partials/topo") %>
+<h1>Dashboard do funil</h1>
+<form class="filtros">
+  <div><label>De</label><input type="date" name="de" value="<%= de %>"></div>
+  <div><label>Até</label><input type="date" name="ate" value="<%= ate %>"></div>
+  <div><label>Origem</label><select name="origem"><option value="">Todas</option><% for (const [k, n] of Object.entries(ORIGENS)) { %><option value="<%= k %>" <%= origem === k ? "selected" : "" %>><%= n %></option><% } %></select></div>
+  <button>Filtrar</button>
+</form>
+
+<div class="cartoes">
+  <div class="cartao"><b><%= r.leads %></b><span>Leads</span></div>
+  <div class="cartao"><b><%= r.qualificados %></b><span>Qualificados (score 70+)</span></div>
+  <div class="cartao"><b><%= r.taxa %>%</b><span>Taxa de qualificação</span></div>
+  <div class="cartao"><b><%= r.agendadas %> / <%= r.realizadas %></b><span>Reuniões agendadas / realizadas (<%= r.comparecimento %>% comparecimento)</span></div>
+  <div class="cartao"><b><%= r.propostas %></b><span>Propostas</span></div>
+  <div class="cartao"><b><%= r.vendas %></b><span>Vendas fechadas (meta: 1)</span></div>
+  <div class="cartao"><b><%= tempoMedio === null ? "—" : tempoMedio < 120 ? tempoMedio + " min" : Math.round(tempoMedio / 60) + " h" %></b><span>Tempo médio de 1º atendimento</span></div>
+  <div class="cartao"><b><a href="/crm/leads?status=abandonado"><%= abandonados %></a></b><span>Formulários abandonados</span></div>
+</div>
+
+<div class="caixa">
+  <h3>Conta de referência para 1 venda</h3>
+  <p class="aviso">Meta de planejamento, não garantia: 30 a 50 qualificados → 10 a 15 reuniões realizadas → 3 a 5 propostas → 1 venda.</p>
+  <table><tr><th>Etapa</th><th>Agora</th><th>Referência</th></tr>
+    <tr><td>Leads qualificados</td><td><%= r.qualificados %></td><td>30 a 50</td></tr>
+    <tr><td>Reuniões realizadas</td><td><%= r.realizadas %></td><td>10 a 15</td></tr>
+    <tr><td>Propostas</td><td><%= r.propostas %></td><td>3 a 5</td></tr>
+    <tr><td>Vendas</td><td><%= r.vendas %></td><td>1</td></tr>
+  </table>
+</div>
+
+<div class="caixa">
+  <h3>Por origem</h3>
+  <table><tr><th>Origem</th><th>Leads</th><th>Qualificados</th><th>Taxa</th><th>Reuniões ag./real.</th><th>Propostas</th><th>Vendas</th></tr>
+    <% porOrigem.forEach(o => { %><tr><td><%= o.nome %></td><td><%= o.leads %></td><td><%= o.qualificados %></td><td><%= o.taxa %>%</td><td><%= o.agendadas %> / <%= o.realizadas %></td><td><%= o.propostas %></td><td><%= o.vendas %></td></tr><% }) %>
+    <% if (!porOrigem.length) { %><tr><td colspan="7">Nenhum lead no período.</td></tr><% } %>
+  </table>
+</div>
+
+<div class="caixa">
+  <h3>Reels de teste</h3>
+  <table><tr><th>Data</th><th>Gancho</th><th>Palavra</th><th>Visualizações</th><th>Comentários</th><th>Leads</th><th>Qualificados</th></tr>
+    <% reels.forEach(x => { %><tr><td><%= x.data %></td><td><%= x.gancho %></td><td><a href="/crm/leads?palavra=<%= x.palavra %>"><%= x.palavra %></a></td><td><%= x.views %></td><td><%= x.comentarios %></td><td><%= x.leads %></td><td><%= x.qualificados %></td></tr><% }) %>
+    <% if (!reels.length) { %><tr><td colspan="7"><a href="/crm/reels">Registre o primeiro Reel de teste</a>.</td></tr><% } %>
+  </table>
+</div>
+
+<% if (alertas.atrasadas.length || alertas.parados.length) { %>
+<div class="caixa alerta">
+  <h3>Alertas</h3>
+  <% alertas.atrasadas.forEach(t => { %><p class="atrasada">Tarefa atrasada: <a href="/crm/leads/<%= t.lead_id %>"><%= t.nome %></a> · <%= t.titulo %></p><% }) %>
+  <% alertas.parados.forEach(l => { %><p>Parado há mais de 7 dias em “<%= l.etapa %>”: <a href="/crm/leads/<%= l.id %>"><%= l.nome %></a></p><% }) %>
+</div>
+<% } %>
+<%- include("partials/fim") %>

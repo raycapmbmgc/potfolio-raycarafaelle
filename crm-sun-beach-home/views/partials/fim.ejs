@@ -1,0 +1,16 @@
+</main>
+<script>
+  // Aviso no navegador quando entra lead quente novo (com o CRM aberto).
+  if ("Notification" in window && Notification.permission === "default") Notification.requestPermission()
+  let vistos = null
+  setInterval(async () => {
+    const r = await fetch("/crm/api/alertas").catch(() => null)
+    if (!r || !r.ok) return
+    const { quentes } = await r.json()
+    if (vistos && quentes.some(id => !vistos.includes(id)) && Notification.permission === "granted")
+      new Notification("Lead quente novo no Sun Beach Home", { body: "Primeiro contato em até 1 hora." })
+    vistos = quentes
+  }, 60000)
+</script>
+</body>
+</html>

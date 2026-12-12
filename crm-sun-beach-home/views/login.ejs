@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Entrar · CRM Sun Beach Home</title><link rel="stylesheet" href="/estilo.css"></head>
+<body class="pagina-form">
+  <form class="form-caixa" method="post" action="/login" style="max-width:380px">
+    <div class="marca">Sun Beach Home</div>
+    <h1>CRM</h1>
+    <label>Login</label><input name="login" autocomplete="username" required>
+    <label>Senha</label><input name="senha" type="password" autocomplete="current-password" required>
+    <p class="erro"><%= erro || "" %></p>
+    <button class="ouro" style="width:100%">Entrar</button>
+  </form>
+</body>
+</html>

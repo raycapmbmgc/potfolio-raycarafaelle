@@ -1,0 +1,26 @@
+<%- include("partials/topo") %>
+<h1>Configurações</h1>
+<% if (salvo) { %><div class="caixa">Configurações salvas.</div><% } %>
+<form method="post" action="/crm/config">
+<div class="grade2">
+  <div class="caixa">
+    <h3>Variáveis do projeto</h3>
+    <p class="aviso">Campos vazios ficam vazios no sistema: nada é inventado. A perspectiva de preço só aparece no formulário (faixas) e na mensagem de alinhamento do WhatsApp, sempre com “valores estimados, sujeitos a confirmação no lançamento”.</p>
+    <% for (const k of ["PRECO_PERSPECTIVA_A_PARTIR_DE", "ENTRADA_PERSPECTIVA", "MENSAL_PERSPECTIVA", "WHATSAPP_HULDA", "INSTAGRAM_HULDA", "PAGINA_FACEBOOK_HULDA", "CONTA_DE_ANUNCIOS_META", "BUSINESS_MANAGER_ID", "PIXEL_DATASET_ID", "DOMINIO_DO_CRM", "DOMINIO_DA_PAGINA_DO_FORM", "VERBA_TESTE"]) { %>
+      <label><%= k %></label><input name="<%= k %>" value="<%= c[k] %>">
+    <% } %>
+    <label>FAIXAS_DE_INVESTIMENTO_FORM — uma por linha; comece com * as faixas compatíveis com a perspectiva (valem 30 pontos)</label>
+    <textarea name="FAIXAS_DE_INVESTIMENTO_FORM" rows="5"><%= c.FAIXAS_DE_INVESTIMENTO_FORM %></textarea>
+    <p class="aviso">Conversions API: <%= capi ? "token configurado no servidor." : "sem token (variável de ambiente META_CAPI_TOKEN). Só o Pixel do navegador está ativo." %></p>
+  </div>
+  <div class="caixa">
+    <h3>Textos das mensagens</h3>
+    <p class="aviso">Marcadores: [nome], [PRECO_PERSPECTIVA], [ENTRADA], [MENSAL], [reuniao]. Nunca prometa preço final, retorno ou data de lançamento.</p>
+    <% for (const [k, n] of [["MSG_PRIMEIRO_CONTATO", "Primeiro contato"], ["MSG_PERSPECTIVA", "Alinhamento da perspectiva"], ["MSG_RECUPERACAO_2H", "Recuperação 2h"], ["MSG_RECUPERACAO_24H", "Recuperação 24h"], ["MSG_RECUPERACAO_3D", "Recuperação 3 dias"], ["MSG_LEMBRETE_REUNIAO", "Lembrete de reunião"]]) { %>
+      <label><%= n %></label><textarea name="<%= k %>" rows="4"><%= c[k] %></textarea>
+    <% } %>
+  </div>
+</div>
+<button class="ouro">Salvar configurações</button>
+</form>
+<%- include("partials/fim") %>
